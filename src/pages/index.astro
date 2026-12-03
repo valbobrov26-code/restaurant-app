@@ -1,0 +1,70 @@
+---
+import '../styles/global.scss';
+
+const extras = ['Сыр', 'Мясо', 'Фри', 'Морковь по-корейски', 'Острый перец'];
+
+const dishes = [
+  { category: 'shawarma', name: 'Классическая', description: 'Курица, капуста, огурцы, помидор и фирменный соус.', image: 'Шаурма в разрезе с ингредиентами.png' },
+  { category: 'shawarma', name: 'Гавайская', description: 'Курица, ананас, кукуруза, сыр и соус Гавайский.', image: 'Шаурма с ананасом и гавайским соусом.png' },
+  { category: 'shawarma', name: 'Сытная', description: 'Курица, картофель фри, корейская морковь и овощи.', image: 'Шаурма с аппетитной начинкой.png' },
+  { category: 'shawarma', name: 'Сырная', description: 'Сулугуни, курица, свежий огурец, помидор и соус.', image: 'Шаурма с тянущимся сыром и начинкой.png' },
+  { category: 'burger', name: 'Бургер с курицей', description: 'Куриная котлета, сыр, свежие огурцы, помидоры и салат.', image: 'Бургер с курицей .png' },
+  { category: 'burger', name: 'Двойной говяжий', description: 'Две говяжьи котлеты, сыр, солёные огурцы, помидоры и салат.', image: 'бургер говяжий.png' },
+];
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fffdf9" />
+  <meta name="description" content="Tantuni — горячая шаурма и сочные бургеры. Выбери свой вкус." />
+  <title>Tantuni — выбирай свой вкус</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Tantuni — на главную"><img src="/images/log/Tantuni.png" alt="Tantuni" /></a>
+    <nav aria-label="Главное меню"><a href="#menu">Меню</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+    <button class="header-order order-open" type="button" aria-haspopup="dialog" aria-controls="order-dialog">Сделать заказ</button>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">ГОРЯЧО. СОЧНО. TANTUNI.</p>
+        <h1 id="hero-title">Вкус, за которым<br /><span>хочется вернуться.</span></h1>
+        <p>Любимая шаурма и сочные бургеры, приготовленные с душой.</p>
+        <a class="button button-dark" href="#menu">Выбрать в меню</a>
+      </div>
+      <img class="hero-image" src="/images/Шаурма с тянущимся сыром и начинкой.png" alt="Сырная шаурма с курицей и свежими овощами" />
+    </section>
+    <section class="menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="section-title"><div><p class="eyebrow">НАШЕ МЕНЮ</p><h2 id="menu-title">Найди свой любимый вкус</h2></div><p>Знакомые вкусы и щедрая начинка каждый день.</p></div>
+      <div class="menu-toolbar">
+        <div class="menu-categories" role="group" aria-label="Категории блюд">
+          <button class="menu-category is-active" type="button" data-filter="all" aria-pressed="true">Всё меню</button>
+          <button class="menu-category" type="button" data-filter="shawarma" aria-pressed="false">Шаурма</button>
+          <button class="menu-category" type="button" data-filter="burger" aria-pressed="false">Бургеры</button>
+          <button class="menu-category" type="button" data-filter="extras" aria-pressed="false">Добавки</button>
+        </div>
+        <label class="search"><span class="visually-hidden">Поиск по меню</span><span aria-hidden="true">⌕</span><input type="search" placeholder="Найти блюдо" /></label>
+      </div>
+      <div class="menu-grid" id="menu-items">
+        {dishes.map((dish) => <article class="menu-card" data-category={dish.category} data-search={`${dish.name} ${dish.description}`.toLowerCase()}>
+          <div class="card-image"><img src={`/images/${dish.image}`} alt={dish.name} loading="lazy" /></div>
+          <div class="card-info"><span class="card-category">{dish.category === 'burger' ? 'БУРГЕРЫ' : 'ШАУРМА'}</span><h3>{dish.name}</h3><p>{dish.description}</p><button class="card-order order-open" type="button" aria-haspopup="dialog" aria-controls="order-dialog">Заказать <span aria-hidden="true">+</span></button></div>
+        </article>)}
+        {extras.map((extra) => <article class="menu-card extra-card" data-category="extras" data-search={extra.toLowerCase()}>
+          <div class="card-info"><span class="card-category">ДОБАВКИ</span><h3>{extra}</h3><button class="card-order order-open" type="button" aria-haspopup="dialog" aria-controls="order-dialog">Заказать <span aria-hidden="true">+</span></button></div>
+        </article>)}
+      </div>
+      <p class="empty-state" hidden>Ничего не найдено. Попробуйте другой запрос.</p>
+    </section>
+    <section class="about-section" id="about"><div><p class="eyebrow">ПРОСТО И ВКУСНО</p><h2>Много вкуса.<br />Никаких лишних слов.</h2></div><p>Мы берём знакомые ингредиенты, щедро заворачиваем их в тёплый лаваш — и получается Tantuni. Просто выбери свою начинку.</p></section>
+    <section class="contacts-section" id="contacts"><div class="section-title"><div><p class="eyebrow">МЫ РЯДОМ</p><h2>Заходи в гости</h2></div><p>Выбирай удобное место и звони.</p></div><div class="contact-grid"><article><span>ЗЕЛЁНЫЙ РЫНОК</span><h3>Возле Зелёного рынка</h3><a href="tel:77843916">778 43916</a></article><article><span>ЗАПАДНЫЙ РЫНОК</span><h3>Рынок Западный</h3><a href="tel:77435991">774 35991</a></article></div></section>
+  </main>
+  <footer><a href="#top" class="footer-brand">Tantuni<span>✳</span></a><p>Горячо, сочно, по-настоящему.</p><a href="#top">Наверх</a></footer>
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title"><div class="dialog-content"><button class="dialog-close" type="button" aria-label="Закрыть">×</button><p class="eyebrow">ЗАКАЗ TANTUNI</p><h2 id="order-dialog-title">Выбери удобную точку</h2><p>Нажми на номер, чтобы позвонить и оформить заказ.</p><div class="order-choices"><a href="tel:77843916"><span>Возле Зелёного рынка</span><strong>778 43916</strong></a><a href="tel:77435991"><span>Рынок Западный</span><strong>774 35991</strong></a></div><button class="dialog-back" type="button">Вернуться на сайт</button></div></dialog>
+  <script>import '../scripts/site';</script>
+</body>
+</html>
+

@@ -1,0 +1,21 @@
+{
+  "name": "tantuni-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "astro": "^6.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "sass": "^1.108.2",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.0.0"
+  }
+}
